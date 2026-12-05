@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102b4e">
+<title>Partner Portal | Credislay</title>
+<link rel="icon" type="image/png" href="assets/credislay-icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--navy:#102b4e;--navy2:#0b2039;--teal:#3fbfad;--tealD:#00796f;--mint:#e9f8f6;--ink:#1b2c42;--muted:#55667c;--line:#e3eaf0;--bg:#f6f9fb;--gold:#f4b942}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--tealD)}button,input,select{font:inherit}
+:focus-visible{outline:3px solid #3fbfad80;outline-offset:2px}
+.container{width:min(1200px,94%);margin:auto}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.navin{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);font-weight:800}
+.brandLogo{height:38px;width:auto;display:block}
+.brand .tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#05675f;background:#dff5f1;padding:5px 10px;border-radius:20px}
+.btn{border:0;border-radius:10px;padding:11px 18px;min-height:44px;background:var(--tealD);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:#00665e}.btn[disabled]{opacity:.65;cursor:wait}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid #cfdbe5}.btn.secondary:hover{background:#f3f7fa}
+.btn.small{min-height:38px;padding:8px 14px;font-size:14px}
+.field{display:grid;gap:6px}.field label{font-size:12.5px;font-weight:700;color:#33465c}
+.field input,.field select{width:100%;padding:11px 12px;min-height:44px;border:1px solid #d3dee7;border-radius:10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #3fbfad33}
+.outBox{display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:#e9f8f6;border:1px solid #bfe8e1;border-radius:12px;padding:14px 16px;margin:0 0 20px}.outBox b{color:#05675f;font-size:15px}.outBox span{color:#33465c;font-size:13.5px}.outBox .btn{margin-top:6px;text-decoration:none}
+.err{color:#b42318;font-size:13.5px;min-height:20px;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+h1,h2,h3{color:var(--navy);margin:0}
+/* Login */
+.loginWrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:40px 0}
+.loginCard{width:min(420px,100%);padding:30px}
+.loginCard h1{font-size:24px;margin-bottom:6px}.loginCard .sub{color:var(--muted);margin:0 0 22px;font-size:14.5px}
+.loginCard form{display:grid;gap:14px}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;width:38px;height:38px;display:grid;place-items:center}
+.help{font-size:13px;color:var(--muted);margin:16px 0 0;text-align:center}
+/* Dashboard */
+.dash{padding:26px 0 60px;display:none}
+body.in .dash{display:block}body.in .loginWrap{display:none}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.welcome h1{font-size:24px}.welcome p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.tile b{display:block;font-size:22px;color:var(--navy);margin-top:4px;letter-spacing:-.3px}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}.grid2>*{min-width:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar h2{font-size:18px;margin-right:auto}
+.toolbar input,.toolbar select{padding:9px 12px;min-height:40px;border:1px solid #d3dee7;border-radius:10px;background:#fff}
+.tableWrap{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:980px}
+th,td{padding:11px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{background:#f3f7fa;color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-top:0;white-space:nowrap}
+td.num{text-align:right;white-space:nowrap}td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:nowrap}
+.muted{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.s-new{background:#eef2ff;color:#3346a8}.s-progress{background:#fff4dd;color:#865400}.s-sanctioned{background:#e3f6f2;color:#05675f}
+.s-disbursed{background:#d9f2e6;color:#0b5a37}.s-rejected{background:#fdecec;color:#a11d1d}.s-hold{background:#eef1f4;color:#4a5a6c}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.side{display:grid;gap:18px}
+.side h3{font-size:16px;margin-bottom:12px}
+.side form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#4b5d72}.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--tealD);flex:none}
+.ok{background:var(--mint);border:1px dashed #9fdcd4;border-radius:12px;padding:12px 14px;font-size:14px;color:#1f4a46;display:none}
+.ok b{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--navy)}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14.5px}
+.links li{display:flex;gap:10px;align-items:center}.links svg{color:var(--tealD)}
+.payout table{min-width:0}.linkbtn{background:none;border:0;padding:0;margin-top:3px;color:var(--tealD);font:inherit;font-size:12.5px;font-weight:600;text-decoration:underline;cursor:pointer}.trd>td{background:var(--mint);padding:12px 16px}.trbox{position:sticky;left:16px;display:inline-block;max-width:calc(100vw - 80px)}.trbox b{display:block;font-size:13px;margin-bottom:6px}.trbox table.trt{min-width:0;width:auto;font-size:13px;background:#fff;border-radius:8px}.trt th,.trt td{padding:6px 14px}
+
+.footer{padding:24px 0;color:var(--muted);font-size:12.5px;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;display:none;z-index:50;max-width:90%}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.brand .tag{display:none}}
+html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+</svg>
+
+<header class="nav"><div class="container navin">
+<a class="brand" href="index.html"><img class="brandLogo" src="assets/credislay-logo.png" alt="Credislay" width="168" height="38"><span class="tag">Partner Portal</span></a>
+<a class="btn secondary small" href="index.html">Back to website</a>
+</div></header>
+
+<!-- LOGIN -->
+<main class="container loginWrap" id="loginView">
+<div class="card loginCard">
+<div class="outBox" id="outBox" role="status" style="display:none"><b>You’ve signed out.</b><span>You can sign in again below, or head back to the Credislay website.</span><a class="btn secondary small" href="index.html">Go to Credislay website</a></div>
+<h1>Partner sign in</h1>
+<p class="sub">For Credislay lending partners. Track your referrals, disbursements and commission.</p>
+<form id="loginForm" novalidate>
+<div class="field"><label for="pid">Partner ID</label><input id="pid" name="partnerId" autocomplete="username" autocapitalize="characters" placeholder="e.g. Partner ID" required></div>
+<div class="field"><label for="pwd">Password</label><div class="pw"><input id="pwd" name="password" type="password" autocomplete="current-password" required><button type="button" id="showPw" aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
+<p class="err" id="loginErr" role="alert"></p>
+<button class="btn" type="submit" id="loginBtn">Sign in</button>
+</form>
+<p class="help">Don't have login details? Contact your Credislay relationship manager or call <a href="tel:+916363651790">+91 63636 51790</a>.</p>
+<p class="help" style="margin-top:6px">Credislay employee? <a href="operations/index.html">Sign in to Credislay Operations</a></p>
+</div>
+</main>
+
+<!-- DASHBOARD -->
+<main class="container dash" id="dash">
+<div class="welcome">
+<div><h1 id="welcome">Welcome</h1><p id="rmLine"></p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn secondary small" type="button" id="refreshBtn"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+<button class="btn secondary small" type="button" id="logoutBtn"><svg class="i"><use href="#i-out"/></svg>Sign out</button>
+</div>
+</div>
+
+<section class="tiles" aria-label="Summary">
+<div class="tile"><span>Total referrals</span><b id="tTotal">0</b></div>
+<div class="tile"><span>In progress</span><b id="tProgress">0</b></div>
+<div class="tile"><span>Sanctioned</span><b id="tSanctioned">0</b></div>
+<div class="tile"><span>Disbursed</span><b id="tDisbursed">₹0</b></div>
+<div class="tile"><span>Commission earned</span><b id="tComm">₹0</b></div>
+<div class="tile"><span>Commission paid</span><b id="tPaid">₹0</b></div>
+</section>
+
+<div class="grid2">
+<section class="card" aria-labelledby="casesTitle">
+<div class="toolbar">
+<h2 id="casesTitle">Your referrals</h2>
+<label class="sr" for="q" style="position:absolute;left:-9999px">Search</label>
+<input id="q" type="search" placeholder="Search name, ID, lender">
+<label for="fStatus" style="position:absolute;left:-9999px">Status</label>
+<select id="fStatus"><option value="">All statuses</option></select>
+<button class="btn secondary small" type="button" id="csvBtn"><svg class="i"><use href="#i-down"/></svg>CSV</button>
+</div>
+<div class="tableWrap"><table>
+<thead><tr><th>Ref ID</th><th>Referred on</th><th>Customer</th><th>Loan</th><th>Amount (₹)</th><th>Status</th><th>Lender</th><th>Sanctioned (₹)</th><th>Disbursed (₹)</th><th>Commission (₹)</th><th>Update</th></tr></thead>
+<tbody id="rows"><tr><td colspan="11" class="empty">Loading…</td></tr></tbody>
+</table></div>
+<p class="muted" style="margin:10px 2px 0">Status is updated by your Credislay relationship manager. Mobile numbers are partly hidden for privacy.</p>
+
+<div class="payout" style="margin-top:24px">
+<h2 style="font-size:18px;margin-bottom:12px">Monthly payout summary</h2>
+<div class="tableWrap"><table>
+<thead><tr><th>Disbursal month</th><th>Disbursements</th><th>Disbursed (₹)</th><th>Commission (₹)</th><th>Paid (₹)</th></tr></thead>
+<tbody id="payRows"><tr><td colspan="5" class="empty">No disbursements yet.</td></tr></tbody>
+</table></div>
+</div>
+</section>
+
+<aside class="side">
+<section class="card" aria-labelledby="referTitle">
+<h3 id="referTitle">Refer a customer</h3>
+<form id="referForm" novalidate>
+<div class="field"><label for="rName">Customer name</label><input id="rName" name="name" required></div>
+<div class="two">
+<div class="field"><label for="rPhone">Mobile</label><input id="rPhone" name="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
+<div class="field"><label for="rCity">City</label><input id="rCity" name="city" required></div>
+</div>
+<div class="field"><label for="rType">Loan type</label><select id="rType" name="loanType" required><option value="">Select</option><option>Home Loan</option><option>NRI Home Loan</option><option>Home Loan Balance Transfer</option><option>Top-up Loan</option><option>Loan Against Property</option><option>Home Improvement / Interiors Loan</option><option>Bridge Loan</option><option>Personal Loan</option></select></div>
+<div class="two">
+<div class="field"><label for="rAmt">Loan amount (₹)</label><input id="rAmt" name="amount" type="number" min="10000" step="1000" required></div>
+<div class="field"><label for="rVal">Property value (₹)</label><input id="rVal" name="propertyValue" type="number" min="0" step="1000"></div>
+</div>
+<div class="field"><label for="rProj">Project / developer</label><input id="rProj" name="businessName" placeholder="Optional"></div>
+<div class="field"><label for="rEmp">Employment type</label><select id="rEmp" name="employment"><option value="">Select</option><option>Salaried</option><option>Self-employed professional</option><option>Business owner</option><option>NRI</option></select></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I confirm the customer has agreed to share these details with Credislay for their loan.</span></label>
+<p class="err" id="referErr" role="alert"></p>
+<button class="btn" type="submit" id="referBtn">Submit referral</button>
+<div class="ok" id="referOk" role="status">Referral received. Reference ID <b id="referId"></b>. It now appears in your list.</div>
+</form>
+</section>
+
+<section class="card" aria-labelledby="resTitle">
+<h3 id="resTitle">Partnership resources</h3>
+<ul class="links" id="resources"></ul>
+</section>
+</aside>
+</div>
+</main>
+
+<footer class="footer">© <span id="year"></span> Credislay · Silkyaari Fintech Solutions Pvt. Ltd. · Partner information is confidential.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Same Google Apps Script web app as the website forms. */
+const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwbjdVGXZvbTSCa0ZLfyt7JTVvt6MowYQQNv3ppL92lUHxl5BL3RdNgS5G8L95_EYT5IQ/exec';
+
+const $ = id => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+let TOKEN = '', CASES = [];
+try { TOKEN = sessionStorage.getItem('cs_partner_token') || ''; } catch (e) {}
+
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4000)}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = s => { const n = Number(String(s || '').replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; };
+const inr = n => n ? '₹' + Math.round(n).toLocaleString('en-IN') : '₹0';
+const fmt = s => { const n = num(s); return n ? Math.round(n).toLocaleString('en-IN') : '—'; };
+const isPaid = s => /paid/i.test(s || '') && !/un|not/i.test(s || '');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// Month of a date typed as 15-Jan-2027, 2027-01-15 or 15/01/2027 -> { key: '2027-01', label: 'Jan-2027' }
+function monthOf(d) {
+  d = String(d || '').trim(); let m;
+  if ((m = d.match(/(\d{1,2})[-\s]([A-Za-z]{3})[A-Za-z]*[-\s,]+(\d{4})/))) {
+    const i = MON.findIndex(x => x.toLowerCase() === m[2].toLowerCase());
+    if (i >= 0) return { key: m[3] + '-' + String(i + 1).padStart(2, '0'), label: MON[i] + '-' + m[3] };
+  }
+  if ((m = d.match(/^(\d{4})-(\d{1,2})/)) && MON[+m[2] - 1]) return { key: m[1] + '-' + m[2].padStart(2, '0'), label: MON[+m[2] - 1] + '-' + m[1] };
+  if ((m = d.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/)) && MON[+m[2] - 1]) return { key: m[3] + '-' + m[2].padStart(2, '0'), label: MON[+m[2] - 1] + '-' + m[3] };
+  return { key: '0000', label: d || 'Date not set' };
+}
+// Every payment on a case: its tranches if any, otherwise the single disbursal in the main columns.
+function prep(c) {
+  c.tranches = (c.tranches || []).filter(t => num(t.amount) > 0 || num(t.commission) > 0);
+  c._events = c.tranches.length
+    ? c.tranches.map(t => ({ date: t.date, amount: num(t.amount), commission: num(t.commission), payout: t.payout }))
+    : (num(c.disbursed) > 0 || num(c.commission) > 0 ? [{ date: c.disbursalDate, amount: num(c.disbursed), commission: num(c.commission), payout: c.payout }] : []);
+  c._disb = c._events.reduce((a, e) => a + e.amount, 0);
+  c._comm = c._events.reduce((a, e) => a + e.commission, 0);
+  c._paid = c._events.filter(e => isPaid(e.payout)).reduce((a, e) => a + e.commission, 0);
+  return c;
+}
+function disbNote(c) {
+  const t = c.tranches.length;
+  if (!t) return c.disbursalDate ? '<div class="muted">' + esc(c.disbursalDate) + '</div>' : '';
+  const sanc = num(c.sanctioned);
+  return '<div class="muted">' + t + ' tranche' + (t > 1 ? 's' : '') + (sanc ? ' · ' + Math.round(c._disb / sanc * 100) + '% of sanction' : '') + '</div>' +
+    '<button type="button" class="linkbtn" data-tr="' + esc(c.id) + '">View tranches</button>';
+}
+function commNote(c) {
+  if (!c.tranches.length) return c.payout ? '<div class="muted">' + esc(c.payout) + '</div>' : '';
+  if (!c._comm) return '';
+  return '<div class="muted">' + (c._paid >= c._comm ? 'Paid' : c._paid ? inr(c._paid) + ' paid' : 'Pending') + '</div>';
+}
+function trancheRow(c) {
+  if (!c.tranches.length) return '';
+  const rows = c.tranches.map(t => '<tr><td>' + (esc(t.no) || '—') + '</td><td>' + (esc(t.date) || '—') + '</td><td class="num">' + fmt(t.amount) +
+    '</td><td class="num">' + fmt(t.commission) + '</td><td>' + (esc(t.payout) || '—') + '</td><td>' + (esc(t.note) || '') + '</td></tr>').join('');
+  return '<tr class="trd" data-for="' + esc(c.id) + '" hidden><td colspan="11"><div class="trbox"><b>Tranches for ' + esc(c.id) +
+    '</b><table class="trt"><thead><tr><th>#</th><th>Date</th><th>Amount (₹)</th><th>Commission (₹)</th><th>Payout</th><th>Note</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div></td></tr>';
+}
+
+
+async function api(payload) {
+  const res = await fetch(GOOGLE_SHEETS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+  return res.json();
+}
+
+/* ---------- Sign in / out ---------- */
+$('showPw').addEventListener('click', () => { const p = $('pwd'); p.type = p.type === 'password' ? 'text' : 'password'; });
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('loginErr').textContent = ''; $('outBox').style.display = 'none';
+  const partnerId = $('pid').value.trim(), password = $('pwd').value;
+  if (!partnerId || !password) { $('loginErr').textContent = 'Enter your partner ID and password.'; return; }
+  const b = $('loginBtn'); b.disabled = true; b.textContent = 'Signing in…';
+  try {
+    const out = await api({ action: 'login', partnerId, password });
+    if (!out.ok) { $('loginErr').textContent = out.error || 'Sign in failed.'; return; }
+    TOKEN = out.token; try { sessionStorage.setItem('cs_partner_token', TOKEN); } catch (e) {}
+    $('pwd').value = '';
+    showPartner(out.partner); document.body.classList.add('in'); load();
+  } catch (err) { $('loginErr').textContent = 'Could not reach the server. Check your connection and try again.'; }
+  finally { b.disabled = false; b.textContent = 'Sign in'; }
+});
+function signOut(msg) {
+  TOKEN = ''; CASES = []; try { sessionStorage.removeItem('cs_partner_token'); } catch (e) {}
+  document.body.classList.remove('in'); if (msg) $('loginErr').textContent = msg;
+  $('outBox').style.display = msg ? 'none' : 'flex'; window.scrollTo(0, 0); if (msg) $('pid').focus();
+}
+$('logoutBtn').addEventListener('click', () => signOut(''));
+
+/* ---------- Load and show cases ---------- */
+async function load() {
+  $('rows').innerHTML = '<tr><td colspan="11" class="empty">Loading…</td></tr>';
+  try {
+    const out = await api({ action: 'cases', token: TOKEN });
+    if (!out.ok) { if (out.expired) signOut(out.error); else toast(out.error || 'Could not load referrals.'); return; }
+    document.body.classList.add('in'); showPartner(out.partner); CASES = (out.cases || []).map(prep); render();
+  } catch (err) { toast('Could not reach the server. Try Refresh.'); }
+}
+$('refreshBtn').addEventListener('click', load);
+$('rows').addEventListener('click', e => {
+  const b = e.target.closest('[data-tr]'); if (!b) return;
+  const r = [...$('rows').querySelectorAll('tr.trd')].find(x => x.dataset.for === b.dataset.tr);
+  if (r) { r.hidden = !r.hidden; b.textContent = r.hidden ? 'View tranches' : 'Hide tranches'; }
+});
+
+function showPartner(p) {
+  if (!p) return;
+  $('welcome').textContent = 'Welcome, ' + p.name;
+  $('rmLine').innerHTML = p.rm ? 'Your relationship manager: <b>' + esc(p.rm) + '</b>' + (p.rmPhone ? ' · <a href="tel:' + esc(p.rmPhone.replace(/\s/g, '')) + '">' + esc(p.rmPhone) + '</a>' : '') + (p.rmEmail ? ' · <a href="mailto:' + esc(p.rmEmail) + '">' + esc(p.rmEmail) + '</a>' : '') : 'Partner ID: ' + esc(p.id);
+  const safeLink = u => /^https:\/\//i.test(u || '') ? u : '';
+  const items = [];
+  if (safeLink(p.commissionLink)) items.push('<li><svg class="i"><use href="#i-doc"/></svg><a href="' + esc(p.commissionLink) + '" target="_blank" rel="noopener">Commission structure</a></li>');
+  if (safeLink(p.lenderLink)) items.push('<li><svg class="i"><use href="#i-bank"/></svg><a href="' + esc(p.lenderLink) + '" target="_blank" rel="noopener">Lender list</a></li>');
+  if (p.rm) items.push('<li><svg class="i"><use href="#i-user"/></svg><span>Relationship manager: ' + esc(p.rm) + '</span></li>');
+  if (p.rmPhone) items.push('<li><svg class="i"><use href="#i-phone"/></svg><a href="tel:' + esc(p.rmPhone.replace(/\s/g, '')) + '">' + esc(p.rmPhone) + '</a></li>');
+  if (p.rmEmail) items.push('<li><svg class="i"><use href="#i-mail"/></svg><a href="mailto:' + esc(p.rmEmail) + '">' + esc(p.rmEmail) + '</a></li>');
+  items.push('<li><svg class="i"><use href="#i-phone"/></svg><span>Credislay office: <a href="tel:+916363651790">+91 63636 51790</a></span></li>');
+  $('resources').innerHTML = items.join('');
+}
+
+function statusClass(s) {
+  s = (s || '').toLowerCase();
+  if (s === 'new') return 's-new';
+  if (s === 'sanctioned' || s === 'partly disbursed') return 's-sanctioned';
+  if (s === 'disbursed') return 's-disbursed';
+  if (s === 'rejected') return 's-rejected';
+  if (s === 'on hold') return 's-hold';
+  return 's-progress';
+}
+
+function filtered() {
+  const q = $('q').value.trim().toLowerCase(), st = $('fStatus').value;
+  return CASES.filter(c => (!st || c.status === st) &&
+    (!q || [c.id, c.name, c.lender, c.loanType, c.city, c.project].join(' ').toLowerCase().includes(q)));
+}
+
+function render() {
+  // status filter options
+  const sel = $('fStatus'), cur = sel.value, statuses = [...new Set(CASES.map(c => c.status))].sort();
+  sel.innerHTML = '<option value="">All statuses</option>' + statuses.map(s => '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>').join('');
+
+  // tiles
+  const sanctionedLike = ['sanctioned', 'partly disbursed', 'disbursed'];
+  const st = c => (c.status || '').toLowerCase();
+  $('tTotal').textContent = CASES.length;
+  $('tProgress').textContent = CASES.filter(c => !sanctionedLike.includes(st(c)) && st(c) !== 'rejected').length;
+  $('tSanctioned').textContent = CASES.filter(c => sanctionedLike.includes(st(c))).length;
+  $('tDisbursed').textContent = inr(CASES.reduce((a, c) => a + c._disb, 0));
+  $('tComm').textContent = inr(CASES.reduce((a, c) => a + c._comm, 0));
+  $('tPaid').textContent = inr(CASES.reduce((a, c) => a + c._paid, 0));
+
+  // table
+  const list = filtered();
+  $('rows').innerHTML = list.length ? list.map(c =>
+    '<tr><td class="mono">' + esc(c.id) + '</td>' +
+    '<td>' + esc((c.date || '').split(' ')[0]) + '</td>' +
+    '<td>' + esc(c.name) + '<div class="muted">' + esc(c.mobile) + (c.city ? ' · ' + esc(c.city) : '') + '</div></td>' +
+    '<td>' + esc(c.loanType) + (c.project ? '<div class="muted">' + esc(c.project) + '</div>' : '') + '</td>' +
+    '<td class="num">' + fmt(c.amount) + '</td>' +
+    '<td><span class="pill ' + statusClass(c.status) + '">' + esc(c.status) + '</span></td>' +
+    '<td>' + (esc(c.lender) || '—') + '</td>' +
+    '<td class="num">' + fmt(c.sanctioned) + '</td>' +
+    '<td class="num">' + fmt(c._disb) + disbNote(c) + '</td>' +
+    '<td class="num">' + fmt(c._comm) + commNote(c) + '</td>' +
+    '<td>' + (esc(c.update) || '<span class="muted">—</span>') + '</td></tr>' + trancheRow(c)
+  ).join('') : '<tr><td colspan="11" class="empty">' + (CASES.length ? 'No referrals match your search.' : 'No referrals yet. Use "Refer a customer" to send your first one.') + '</td></tr>';
+
+  // monthly payout summary: every disbursal (each tranche separately) in the month it was paid out
+  const months = {};
+  CASES.forEach(c => c._events.forEach(e => {
+    const mo = monthOf(e.date), k = mo.key + '|' + mo.label;
+    const r = months[k] = months[k] || { label: mo.label, n: 0, disb: 0, comm: 0, paid: 0 };
+    if (e.amount > 0) r.n++;
+    r.disb += e.amount; r.comm += e.commission; if (isPaid(e.payout)) r.paid += e.commission;
+  }));
+  const keys = Object.keys(months).sort().reverse();
+  $('payRows').innerHTML = keys.length ? keys.map(k => '<tr><td>' + esc(months[k].label) + '</td><td>' + months[k].n + '</td><td class="num">' + fmt(months[k].disb) + '</td><td class="num">' + fmt(months[k].comm) + '</td><td class="num">' + fmt(months[k].paid) + '</td></tr>').join('')
+    : '<tr><td colspan="5" class="empty">No disbursements yet.</td></tr>';
+}
+$('q').addEventListener('input', render); $('fStatus').addEventListener('change', render);
+
+$('csvBtn').addEventListener('click', () => {
+  const cols = ['id', 'date', 'name', 'city', 'loanType', 'project', 'amount', 'status', 'lender', 'sanctioned', 'disbursed', 'disbursalDate', 'tranches', 'commission', 'payout', 'update'];
+  const head = ['Ref ID', 'Referred on', 'Customer', 'City', 'Loan type', 'Project', 'Amount', 'Status', 'Lender', 'Sanctioned', 'Disbursed', 'Disbursal date', 'Tranches', 'Commission', 'Payout status', 'Update'];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const csv = [head.map(q).join(',')].concat(filtered().map(c => cols.map(k => q(k === 'disbursed' ? (c._disb || '') : k === 'commission' ? (c._comm || '') : k === 'tranches' ? (c.tranches.length || '') : c[k])).join(','))).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+  a.download = 'credislay-referrals.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+/* ---------- Refer a customer ---------- */
+$('referForm').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target; $('referErr').textContent = ''; $('referOk').style.display = 'none';
+  if (!f.checkValidity()) {
+    const bad = f.querySelector(':invalid');
+    $('referErr').textContent = bad && bad.type === 'checkbox' ? 'Please confirm the customer has agreed.' : bad && bad.name === 'phone' ? 'Enter a valid 10-digit mobile number.' : 'Please fill in all required fields.';
+    if (bad) bad.focus(); return;
+  }
+  const b = $('referBtn'); b.disabled = true; b.textContent = 'Submitting…';
+  const data = Object.fromEntries(new FormData(f).entries());
+  Object.assign(data, { action: 'refer', token: TOKEN, pageUrl: location.href });
+  try {
+    const out = await api(data);
+    if (!out.ok) { if (out.expired) signOut(out.error); else $('referErr').textContent = out.error === 'Invalid mobile' ? 'Enter a valid 10-digit mobile number.' : (out.error || 'Could not submit.'); return; }
+    f.reset(); $('referId').textContent = out.id; $('referOk').style.display = 'block'; load();
+  } catch (err) { $('referErr').textContent = 'Could not reach the server. Please try again.'; }
+  finally { b.disabled = false; b.textContent = 'Submit referral'; }
+});
+
+/* Resume a session in this tab */
+if (TOKEN) load();
+</script>
+</body>
+</html>
