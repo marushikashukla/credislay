@@ -1,0 +1,54 @@
+/* Credislay shared components: WhatsApp button, language switch, eligibility checker. Prefixed cs- so they never clash with page styles. */
+[hidden]{display:none!important}
+/* WhatsApp button */
+.cs-wa{position:fixed;right:18px;bottom:22px;z-index:45;display:inline-flex;align-items:center;gap:8px;background:#1ea952;color:#fff;border-radius:999px;padding:12px 18px 12px 14px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 24px -8px #0b203980;transition:transform .2s}
+.cs-wa:hover{transform:translateY(-2px)}
+.cs-wa svg{width:24px;height:24px;flex:none}
+@media(max-width:900px){.cs-wa{bottom:84px;right:12px;padding:12px}.cs-wa span{display:none}}
+
+/* Language switch */
+.cs-lang{display:inline-flex;gap:2px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:2px;margin-left:auto;flex:none}
+.cs-lang button{all:unset;cursor:pointer;color:#dce8f5;font-size:12.5px;font-weight:650;padding:3px 9px;border-radius:999px;line-height:1.4}
+.cs-lang button[aria-pressed="true"]{background:#fff;color:#102b4e}
+.cs-lang button:focus-visible{outline:2px solid #3fbfad}
+
+/* Demo banner */
+.cs-demo{background:#fff4d6;color:#5b4300;border-bottom:1px solid #f0d58a;font-size:13.5px;padding:8px 4%;text-align:center;line-height:1.45}
+.cs-demo b{color:#3d2d00}
+
+.cs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid #cfdbe5;background:#fff;color:#102b4e;font-family:inherit}
+.cs-btn.teal{background:#00796f;border-color:#00796f;color:#fff}
+.cs-btn.teal:hover{background:#00665e}
+.cs-btn:focus-visible{outline:3px solid #9fdcd4;outline-offset:2px}
+
+/* Eligibility checker */
+.cs-elig{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.cs-elig .cs-card{background:#fff;border:1px solid #e3eaf0;border-radius:20px;padding:24px}
+.cs-elig .cs-out{background:linear-gradient(160deg,#102b4e,#0b2039);color:#dce8f5;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.cs-out small{color:#9fdcd4;font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:12px}
+.cs-out .cs-range{font-size:clamp(28px,4vw,40px);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1}
+.cs-out p{margin:0;font-size:14.5px;line-height:1.5}
+.cs-out .cs-btn{align-self:flex-start;margin-top:auto}
+.cs-lenders:empty{display:none}
+.cs-lenders{display:flex;flex-direction:column;gap:6px;margin:4px 0 6px}
+.cs-lh{color:#9fdcd4;font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:12px;margin-bottom:2px}
+.cs-lrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 12px;font-size:14.5px}
+.cs-lrow b{color:#fff}
+.cs-lrow .cs-roi{color:#9fdcd4;font-weight:700}
+.cs-lrow .cs-amt{color:#fff;font-weight:700;white-space:nowrap}
+.cs-lrow .cs-ten{color:#b9c9da;white-space:nowrap;min-width:70px;text-align:right}
+.cs-lmore{font-size:13px;color:#b9c9da}
+@media(max-width:480px){.cs-lrow{grid-template-columns:1fr auto;row-gap:4px}.cs-lrow .cs-ten{text-align:right}}
+.cs-seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cs-seg button{all:unset;cursor:pointer;border:1px solid #cfdbe5;border-radius:999px;padding:8px 14px;font-weight:650;font-size:14px;color:#102b4e;background:#fff}
+.cs-seg button[aria-pressed="true"]{background:#00796f;border-color:#00796f;color:#fff}
+.cs-seg button:focus-visible{outline:2px solid #3fbfad}
+.cs-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cs-fields label{display:block;font-weight:650;font-size:14px;margin-bottom:6px;color:#1b2c42}
+.cs-fields input,.cs-fields select{width:100%;box-sizing:border-box;border:1px solid #cfdbe5;border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff}
+.cs-fields input:focus,.cs-fields select:focus{outline:2px solid #3fbfad;border-color:#3fbfad}
+@media(max-width:900px){.cs-elig{grid-template-columns:1fr}}
+@media(max-width:560px){.cs-fields{grid-template-columns:1fr}}
+
+@media(max-width:560px){.cs-has-lang .topcall{display:none}}
+@media(prefers-reduced-motion:reduce){.cs-wa{transition:none}}
