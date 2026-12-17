@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connector CRM | Credislay Operations</title>
+<meta name="theme-color" content="#102b4e">
+<style>
+:root{color-scheme:light;--navy:#102b4e;--navy2:#0b2039;--teal:#3fbfad;--tealD:#00796f;--mint:#e9f8f6;--ink:#1b2c42;--mute:#55667c;--line:#e3eaf0;--bg:#f6f9fb;--gold:#f4b942;--card:#fff;--red:#a11d1d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{color:var(--navy);margin:0}
+.wrap{width:min(1200px,94%);margin:0 auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:38px;width:auto;display:block}
+.brand .tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#05675f;background:#dff5f1;padding:5px 10px;border-radius:20px}
+.sync{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mute);flex-wrap:wrap}
+.sync a{color:var(--tealD);font-weight:700}
+.hb{border:1px solid #cfdbe5;background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer}
+.hb:hover{background:#f3f7fa}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--navy);text-decoration:none;padding:10px 16px;border:1px solid #cfdbe5;border-radius:12px;font-weight:750;background:#fff;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:#f3f7fa}
+nav a.on{background:var(--tealD);border-color:var(--tealD);color:#fff}
+main{padding:26px 0 60px}
+.banner{border-radius:12px;padding:14px 16px;margin-bottom:18px;background:#fff4dd;border:1px solid #f0d58a;color:#5b4300;font-size:14.5px}
+.banner.err{background:#fdecec;border-color:#f3c3c3;color:var(--red)}
+.banner button{margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:22px;color:var(--navy);margin-top:4px;letter-spacing:-.3px;font-weight:800}
+.kpi.hot{background:#fdecec;border-color:#f3c3c3}.kpi.hot b{color:var(--red)}
+.kpi.money{background:var(--mint);border-color:#bfe8e1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+section h2{font-size:18px;margin:0 0 12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.funnel .row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bar{height:12px;border-radius:8px;background:#e3eaf0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:8px}
+.bar.g i{background:var(--tealD)}
+.funnel .row b{text-align:right;color:var(--navy);min-width:40px}
+.sub{font-size:13px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{min-height:44px;border:1px solid #d3dee7;border-radius:10px;padding:9px 12px;background:#fff;font-size:16px;outline:none}
+.tools input:focus,.tools select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #3fbfad33}
+.tools input{flex:1 1 240px}
+.btn{border:1px solid #cfdbe5;border-radius:10px;padding:10px 18px;min-height:44px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:#f3f7fa}
+.btn.p{background:var(--tealD);border-color:var(--tealD);color:#fff}.btn.p:hover{background:#00665e}
+.btn.d{color:var(--red);border-color:#f3c3c3}
+.btn:disabled{opacity:.65;cursor:wait}
+.btn.s{min-height:36px;padding:6px 12px;font-size:13.5px}
+:focus-visible{outline:3px solid #3fbfad80;outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;background:#f3f7fa;color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:800;padding:11px 12px;white-space:nowrap}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+td b{color:var(--navy)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:12.5px}
+.hint{display:block;font-weight:400;font-size:11.5px;color:#6b7a8c;margin-top:4px}
+.note{background:#e9f8f6;border:1px solid #bfe7e1;color:#0b4f49;border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 14px}
+.pill.src{font-size:10.5px;padding:2px 8px;vertical-align:1px}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap;background:#eef1f4;color:#4a5a6c}
+.pill.green{background:#d9f2e6;color:#0b5a37}
+.pill.blue{background:#eef2ff;color:#3346a8}
+.pill.amber{background:#fff4dd;color:#865400}
+.pill.red{background:#fdecec;color:#a11d1d}
+.pill.teal{background:#e3f6f2;color:#05675f}
+.wa{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:10px;background:#128c7e;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap}
+.wa:hover{background:#0e7166}
+.wa svg{width:16px;height:16px;fill:currentColor}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border:0}
+.list b{color:var(--navy)}
+.list small{display:block}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,94vw);background:#fff;color:var(--ink);box-shadow:0 30px 60px -20px #0b2039aa}
+td.ck,th.ck{width:44px;padding-right:0}
+.ck input{width:20px;height:20px;accent-color:var(--tealD);cursor:pointer}
+.selbar{position:sticky;bottom:14px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 14px 30px -12px #0b2039aa}
+.selbar b{margin-right:auto}
+.selbar .btn{min-height:40px}
+.chan{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.chan label{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfdbe5;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.chan input{accent-color:var(--tealD);width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none}
+.chan label{white-space:nowrap}
+.chan label:has(input:checked){border-color:var(--tealD);background:var(--mint);color:#05675f}
+.rlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto}
+.rlist li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:9px 12px;border-top:1px solid var(--line)}
+.rlist li:first-child{border-top:0}
+.rlist li.sent{background:#f2faf8}
+.rlist small{display:block;color:var(--mute)}
+.imgprev{max-width:160px;max-height:120px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:8px}
+.wm{font-size:26px;color:var(--navy);letter-spacing:-.5px}
+#who{font-size:13px;color:var(--mute)}
+.loginwrap{min-height:70vh;display:grid;place-items:center;padding:30px 16px}
+.logincard{width:min(400px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px;box-shadow:0 20px 50px -30px #0b2039}
+.logincard h1{font-size:24px}
+.logincard label{display:grid;gap:6px;font-weight:700;font-size:13px;color:#33465c}
+.logincard .err{color:var(--red);margin:0;min-height:1em;font-size:14px}
+body.viewer #add,body.viewer [data-edit],body.viewer [data-done],body.viewer .selbar [data-bulk]{display:none}
+dialog::backdrop{background:#0b203999}
+form{padding:22px}
+form h3{margin:0 0 16px;font-size:19px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+label{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:#33465c}
+label.wide,.fields .wide{grid-column:1/-1}
+.fields .wide>.sub{font-size:12.5px;font-weight:700;color:#33465c;display:block;margin-bottom:6px}
+label input,label select,label textarea{width:100%;padding:11px 12px;min-height:44px;border:1px solid #d3dee7;border-radius:10px;background:#fff;color:var(--ink);outline:none;font-size:16px;font-weight:400}
+label input:focus,label select:focus,label textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #3fbfad33}
+label input[readonly]{background:#f3f7fa;color:var(--mute)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:8px;border:1px solid #d3dee7;border-radius:10px;padding:8px 12px;font-weight:600;color:var(--navy);font-size:14px;cursor:pointer;min-height:40px}
+.checks label:has(input:checked){border-color:var(--tealD);background:var(--mint)}
+.checks input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--tealD)}
+#ferr{color:var(--red)}
+.fa{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.fa div{display:flex;gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14.5px;z-index:9;max-width:90vw}
+.hide{display:none}
+footer{padding:20px 0 30px;color:var(--mute);font-size:12.5px;text-align:center}
+@media(max-width:600px){header{position:static}.brand .tag{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px;font-weight:700}.stack td:empty{display:none}.funnel .row{grid-template-columns:86px minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="assets/credislay-logo.png" alt="Credislay" onerror="this.replaceWith(Object.assign(document.createElement('b'),{className:'wm',textContent:'Credislay'}))"><span class="tag">CRM</span></div>
+    <div class="sync"><span id="status">Connecting to Google Sheet…</span><button class="hb" id="refresh" type="button">Refresh</button><span id="who"></span><a class="hb" id="logout" href="/operations/" title="Back to Credislay Operations (you stay signed in)" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">← Credislay Operations</a></div>
+  </div>
+  <nav id="nav">
+    <a href="#dashboard" data-v="dashboard">Dashboard</a>
+    <a href="#connectors" data-v="connectors">Connectors</a>
+    <a href="#leads" data-v="leads">Leads</a>
+    <a href="#followups" data-v="followups">Follow-ups</a>
+    <a href="#commissions" data-v="commissions">Commissions</a>
+  </nav>
+  </div>
+</header>
+<section id="login" class="loginwrap" hidden>
+  <div class="logincard">
+    <h1>Connector CRM</h1>
+    <p class="sub">Sign in to Operations first, then press <b>Connector CRM</b> in the top bar.</p>
+    <p class="err" id="lerr" role="alert"></p>
+    <a class="btn p" href="./">Go to Operations</a>
+  </div>
+</section>
+<main class="wrap" id="app">
+  <div id="banner"></div>
+  <div id="view"><p class="empty">Loading your CRM data from Google Sheets…</p></div>
+</main>
+<footer>Credislay Connector CRM · data saved in your Google Sheet</footer>
+<dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
+<dialog id="msgdlg"><form id="msgfrm" method="dialog"></form></dialog>
+<div id="toast" class="toast hide" role="status"></div>
+<script>
+{
+const SID='1mN-3z3b3hFJ5BGcMcb436IYF9pxrwdpzw81O_c21SE8', SRV='Google Sheets';
+const CATS=['CA','DSA','GST Practitioner','Tax Consultant','Real Estate Broker','Insurance Agent','MF Distributor','Builder','Other'];
+const PRODUCTS=['MSME','PL','LAP','BL','HL','WC/CC','Car Loan','Education Loan','Gold Loan'];
+const SOURCES=['LinkedIn','Google','Referral','JustDial','WhatsApp Group','Event','Cold Call','Walk-in','Other'];
+const PSTATUS=['New','Contacted','Interested','Active','Inactive'];
+const STAGES=['New','Docs Pending','Login','Sanctioned','Disbursed','On Hold','Rejected','Dropped'];
+const AFTER_LOGIN=['Login','Sanctioned','Disbursed'],AFTER_SAN=['Sanctioned','Disbursed'];
+const FTYPES=['Call','WhatsApp','Meeting','Email','Site Visit'];
+const PAYOUT=['Pending','Invoice Received','Approved','Paid','On Hold'];
+const F=(k,l,t='text',o={})=>({k,l,t,...o});
+const SHEETS={
+  connectors:{tab:'Connectors',last:'O',prefix:'CC-',pad:3,title:'connector',fields:[
+    F('id','Connector ID','id'),F('name','Name','text',{req:1}),F('firm','Company / Firm'),F('mobile','Mobile Number','tel',{req:1}),F('email','Email','email'),
+    F('cat','Connector Category','select',{o:CATS}),F('city','City'),F('state','State'),F('spec','Loan Specialisation','multi',{o:PRODUCTS,wide:1}),
+    F('dsa','Existing DSA','select',{o:['No','Yes']}),F('potential','Monthly Lead Potential','number'),F('source','Contact Source','select',{o:SOURCES}),F('status','Partnership Status','select',{o:PSTATUS}),
+    F('partnerId','Partner ID (website login)','text',{hint:'Their Partner Portal login ID, e.g. LAKUSH'}),F('dsaAlias','DSA Name in Master Sheet','text',{hint:'How the DSA Name is written in the Login Sheet; separate spellings with commas'})]},
+  leads:{tab:'Leads',last:'O',readLast:'R',extra:{16:'src',17:'synced'},prefix:'LD-',pad:4,title:'lead',fields:[
+    F('id','Lead ID','id'),F('cust','Customer Name','text',{req:1}),F('conn','Connector','conn',{req:1}),F('mobile','Customer Mobile','tel'),F('product','Loan Product','select',{o:PRODUCTS}),
+    F('amount','Loan Amount (₹)','number'),F('lender','Lender / Bank'),F('stage','Stage','select',{o:STAGES}),F('leadDate','Lead Date','date'),F('loginDate','Login Date','date'),
+    F('sanDate','Sanction Date','date'),F('sanAmt','Sanction Amount (₹)','number'),F('disbDate','Disbursement Date','date'),F('disbAmt','Disbursed Amount (₹)','number'),F('remarks','Remarks','area',{wide:1})]},
+  followups:{tab:'Followups',last:'I',prefix:'FU-',pad:4,title:'follow-up',fields:[
+    F('id','Follow-up ID','id'),F('date','Date','date'),F('conn','Connector','conn',{req:1}),F('lead','Lead (optional)','lead'),F('type','Type','select',{o:FTYPES}),
+    F('notes','Discussion / Outcome','area',{wide:1}),F('next','Next Action','text',{wide:1}),F('nextDate','Next Action Date','date'),F('status','Status','select',{o:['Open','Done']})]},
+  commissions:{tab:'Commissions',last:'G',title:'commission',fields:[
+    F('lead','Lead','lead',{req:1}),F('lp','Lender Payout %','number'),F('pc','Partner Commission %','number'),F('tds','TDS %','number'),
+    F('pstatus','Payout Status','select',{o:PAYOUT}),F('pdate','Payout Date','date'),F('utr','UTR / Reference')]}
+};
+const DEFAULTS={connectors:{status:'New',dsa:'No'},leads:{stage:'New',leadDate:'@today'},followups:{date:'@today',status:'Open',type:'Call'},commissions:{tds:'2',pstatus:'Pending'}};
+const PILL={Active:'green',Disbursed:'green',Paid:'green',Done:'green',Interested:'amber','Docs Pending':'amber',Pending:'amber','Invoice Received':'blue',Approved:'teal',Contacted:'blue',Login:'blue',Sanctioned:'teal',Rejected:'red',Inactive:'red','On Hold':'red',Dropped:'red',Overdue:'red',Today:'amber',Upcoming:'blue',Open:'amber','Master Sheet':'blue',Website:'teal'};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+const rs=n=>inr.format(n||0);
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const p2=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const normDate=v=>{v=String(v??'').trim();if(!v)return'';let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+p2(m[2])+'-'+p2(m[3]);m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[3]+'-'+p2(m[1])+'-'+p2(m[2]);const d=new Date(v);return isNaN(d)?v:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const fd=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${+m[3]} ${MON[+m[2]-1]} ${m[1]}`:esc(s)};
+const pill=t=>t?`<span class="pill ${PILL[t]||''}">${esc(t)}</span>`:'';
+const waUrl=(mob,name)=>{const d=String(mob||'').replace(/\D/g,'').slice(-10);return d.length<10?'':`https://wa.me/91${d}?text=${encodeURIComponent(`Hi ${name||''}, this is Credislay. `)}`};
+const waBtn=(mob,name)=>{const u=waUrl(mob,name);return u?`<a class="wa" href="${esc(u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</a>`:''};
+
+let mcp=null, loaded=false, busy=false;
+const data={connectors:[],leads:[],followups:[],commissions:[]};
+const ui={q:{},f:{},sel:new Set()};
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),3500)}
+function setStatus(t){$('#status').textContent=t}
+function errText(e){
+  const c=e&&e.code;
+  if(c==='auth')return'Your session has ended. Please sign in again.';
+  if(c==='viewer')return'Your account can view but not edit.';
+  return'Could not reach the CRM sheet'+(e&&e.message?': '+e.message:'.')+' Press Refresh to try again.';
+}
+function showErr(e,canAllow){
+  const b=$('#banner');b.innerHTML=`<div class="banner err"><div></div></div>`;
+  b.querySelector('div div').textContent=errText(e);
+  
+}
+
+async function call(tool,input,retry=true){
+  try{return await mcp.callTool(SRV,tool,input,{cache:false})}
+  catch(e){if(retry&&e&&e.retryable&&tool==='get_values'){await new Promise(r=>setTimeout(r,(e.retryAfterMs||800)+Math.random()*500));return call(tool,input,false)}throw e}
+}
+function payload(r){let p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(_){p={}}}if(p&&p.content&&!p.values&&typeof p.content==='object'&&!Array.isArray(p.content))p=p.content;return p||{}}
+async function getVals(range){return payload(await call('get_values',{spreadsheetId:SID,range})).values||[]}
+
+async function readTab(key){
+  const s=SHEETS[key];
+  const vals=await getVals(`${s.tab}!A1:${s.readLast||s.last}`);
+  data[key]=vals.slice(1).map((row,i)=>{const o={_row:i+2};s.fields.forEach((f,j)=>{let v=row[j]??'';if(f.t==='date')v=normDate(v);o[f.k]=String(v).trim()});for(const j in s.extra||{})o[s.extra[j]]=String(row[j]??'').trim();return o}).filter(o=>s.fields.some(f=>o[f.k]!==''));
+}
+async function load(){
+  if(!mcp){return}
+  setStatus('Loading…');$('#refresh').disabled=true;
+  try{
+    await readTab('connectors');
+    await Promise.all(['leads','followups','commissions'].map(readTab));
+    loaded=true;$('#banner').innerHTML='';
+    const ids=new Set(data.connectors.map(c=>c.id));for(const id of [...ui.sel])if(!ids.has(id))ui.sel.delete(id);
+    const d=new Date();setStatus(`Synced ${p2(d.getHours())}:${p2(d.getMinutes())}`);
+    render();
+  }catch(e){
+    setStatus('Not synced');showErr(e,e&&(e.code==='approval_required'||e.code==='consent_required'||e.code==='upstream_error'));
+    if(!loaded)$('#view').innerHTML='<p class="empty">Your data will show here once Google Sheets is connected.</p>';
+  }finally{$('#refresh').disabled=false}
+}
+
+function key0(k){return SHEETS[k].fields[0].k}
+// Connector ID = first name in capitals + last 4 digits of mobile, e.g. PRIYA-4321. A clash gets -2, -3…
+function connId(name,mobile,self){const n=(String(name||'').replace(/\(.*?\)/g,'').trim().split(/\s+/)[0]||'CONN').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12)||'CONN';
+  const d=String(mobile||'').replace(/\D/g,'').slice(-4).padStart(4,'0');const base=n+'-'+d;const taken=new Set(data.connectors.filter(c=>c!==self).map(c=>c.id));
+  let id=base,i=2;while(taken.has(id))id=base+'-'+i++;return id}
+function nextId(k){const s=SHEETS[k];let mx=0;for(const r of data[k]){const m=String(r.id||'').match(/(\d+)\s*$/);if(m)mx=Math.max(mx,+m[1])}return s.prefix+String(mx+1).padStart(s.pad,'0')}
+async function save(k,obj,orig){
+  const s=SHEETS[k],kf=key0(k);
+  const row=s.fields.map(f=>{let v=obj[f.k]??'';v=String(v).trim();if(f.t==='tel'&&v)return"'"+v;if(f.t==='number'&&v!=='')return Number(v);return v});
+  let r;
+  if(orig){
+    const chk=await getVals(`${s.tab}!A${orig._row}`);
+    if(((chk[0]||[])[0]||'')!==orig[kf])throw{code:'stale'};
+    r=orig._row;
+  }else{
+    const col=await getVals(`${s.tab}!A1:A`);
+    if(col.some((c,i)=>i>0&&String(c[0]||'').trim()===String(obj[kf]).trim()))throw{code:'dup'};
+    r=Math.max(col.length,1)+1;
+  }
+  await call('update_values',{spreadsheetId:SID,range:`${s.tab}!A${r}:${s.last}${r}`,values:[row]},false);
+}
+async function remove(k,orig){
+  const s=SHEETS[k],kf=key0(k);
+  const chk=await getVals(`${s.tab}!A${orig._row}`);
+  if(((chk[0]||[])[0]||'')!==orig[kf])throw{code:'stale'};
+  await call('update_values',{spreadsheetId:SID,range:`${s.tab}!A${orig._row}:${s.last}${orig._row}`,values:[s.fields.map(()=>'')]},false);
+}
+
+function calc(){
+  const T=today();
+  const leadBy={},connBy={};
+  data.leads.forEach(l=>leadBy[l.id]=l);data.connectors.forEach(c=>connBy[c.id]=c);
+  data.commissions.forEach(c=>{const l=leadBy[c.lead];const amt=l?num(l.disbAmt):0,rev=amt*num(c.lp)/100,part=amt*num(c.pc)/100,tds=Math.round(part*num(c.tds)/100);c._={l,conn:l?l.conn:'',amt,rev,part,tds,net:part-tds,margin:rev-part}});
+  data.connectors.forEach(c=>c._={leads:0,disb:0,disbAmt:0,comm:0});
+  data.leads.forEach(l=>{const c=connBy[l.conn];l._={c};if(c){c._.leads++;if(num(l.disbAmt)>0||l.disbDate){c._.disb++;c._.disbAmt+=num(l.disbAmt)}}});
+  data.commissions.forEach(m=>{const c=connBy[m._.conn];if(c)c._.comm+=m._.part});
+  data.followups.forEach(f=>{const due=f.status==='Done'||!f.nextDate?'':f.nextDate<T?'Overdue':f.nextDate===T?'Today':'Upcoming';f._={c:connBy[f.conn],due}});
+  return{leadBy,connBy};
+}
+
+function kpi(l,v,hot){return`<div class="kpi${hot===true?' hot':hot==='m'?' money':''}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`}
+function bars(rows,max,cls=''){return rows.map(([l,n,txt])=>`<div class="row"><span>${esc(l)}</span><div class="bar ${cls}"><i style="width:${max?Math.max(n/max*100,n?2:0):0}%"></i></div><b>${esc(txt??n)}</b></div>`).join('')}
+
+function dashboard(){
+  const L=data.leads,C=data.commissions;
+  const isDisb=l=>l.stage==='Disbursed'||l.disbDate||num(l.disbAmt)>0,isSan=l=>isDisb(l)||AFTER_SAN.includes(l.stage)||l.sanDate||num(l.sanAmt)>0,isLog=l=>isSan(l)||AFTER_LOGIN.includes(l.stage)||l.loginDate;
+  const logins=L.filter(isLog).length,sans=L.filter(isSan).length,disb=L.filter(isDisb).length;
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const pending=sum(C.filter(c=>c.pstatus!=='Paid'),c=>c._.net);
+  const fu=data.followups.filter(f=>f._.due);
+  const over=fu.filter(f=>f._.due==='Overdue').length;
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+  const stage=STAGES.map(s=>[s,L.filter(l=>l.stage===s).length]);
+  const top=[...data.connectors].sort((a,b)=>b._.disbAmt-a._.disbAmt||b._.leads-a._.leads).slice(0,6);
+  const topMax=Math.max(...top.map(c=>c._.disbAmt),1);
+  const due=fu.sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,8);
+  return`
+  <div class="kpis">
+    ${kpi('Active connectors',data.connectors.filter(c=>c.status==='Active').length+' of '+data.connectors.length)}
+    ${kpi('Leads',L.length)}${kpi('Logins',logins)}${kpi('Sanctions',sans)}${kpi('Disbursements',disb)}
+    ${kpi('Disbursed amount',rs(sum(L,l=>num(l.disbAmt))),'m')}${kpi('Credislay revenue',rs(sum(C,c=>c._.rev)),'m')}
+    ${kpi('Partner commission',rs(sum(C,c=>c._.part)),'m')}${kpi('Net margin',rs(sum(C,c=>c._.margin)),'m')}
+    ${kpi('Payouts pending',rs(pending))}${kpi('Follow-ups due today',fu.filter(f=>f._.due==='Today').length)}${kpi('Follow-ups overdue',over,over>0)}
+  </div>
+  <div class="grid2">
+    <section class="panel"><h2>Lead funnel</h2>
+      <div class="funnel">${bars([['Leads',L.length],['Login',logins],['Sanctioned',sans],['Disbursed',disb]],L.length)}</div>
+      <p class="sub">Lead to login ${pct(logins,L.length)} · login to sanction ${pct(sans,logins)} · sanction to disbursal ${pct(disb,sans)}</p>
+    </section>
+    <section class="panel"><h2>Follow-ups to do</h2>
+      ${due.length?`<ul class="list">${due.map(f=>`<li><div>${pill(f._.due)} <b>${esc(f._.c?f._.c.name:f.conn)}</b><small class="sub">${fd(f.nextDate)} · ${esc(f.next||f.type)}</small></div><div class="acts">${waBtn(f._.c&&f._.c.mobile,f._.c&&f._.c.name)}<button class="btn s" data-done="${esc(f.id)}" type="button">Done</button></div></li>`).join('')}</ul>`:'<p class="empty">No open follow-ups.</p>'}
+    </section>
+    <section class="panel"><h2>Pipeline by stage</h2><div class="funnel">${bars(stage,Math.max(...stage.map(s=>s[1]),1))}</div></section>
+    <section class="panel"><h2>Top connectors by disbursement</h2>
+      ${top.length?`<div class="funnel">${bars(top.map(c=>[c.name||c.id,c._.disbAmt,rs(c._.disbAmt)]),topMax,'g')}</div>`:'<p class="empty">No connectors yet.</p>'}
+    </section>
+  </div>`;
+}
+
+const COLS={
+  connectors:{filter:['status',PSTATUS],head:['ID','Connector','Category','City','Status','Leads','Disbursed','Commission',''],
+    row:c=>[esc(c.id),`<b>${esc(c.name)}</b><small>${esc(c.firm)}${c.spec?' · '+esc(c.spec):''}</small>`,esc(c.cat),`${esc(c.city)}<small>${esc(c.state)}</small>`,pill(c.status),
+      `<td class="n">${c._.leads}`,`<td class="n">${rs(c._.disbAmt)}<small>${c._.disb} case${c._.disb===1?'':'s'}</small>`,`<td class="n">${rs(c._.comm)}`,
+      `<div class="acts">${waBtn(c.mobile,c.name)}<button class="btn s" data-fu="${esc(c.id)}" type="button">Log follow-up</button><button class="btn s" data-edit="${c._row}" type="button">Edit</button></div>`]},
+  leads:{filter:['stage',STAGES],head:['ID','Customer','Connector','Product','Amount','Stage','Lender','Disbursed',''],
+    row:l=>[esc(l.id)+`<small>${fd(l.leadDate)}</small>`,`<b>${esc(l.cust)}</b>${l.src?` <span class="pill src ${l.src==='Partner Portal'?'teal':'blue'}" title="Synced from ${esc(l.src)}${l.synced?' · '+esc(l.synced):''}">${l.src==='Partner Portal'?'Website':'Master Sheet'}</span>`:''}<small>${esc(l.remarks)}</small>`,(l._.c?esc(l._.c.name):l.conn?esc(l.conn)+' (not found)':'<small>Not matched yet. Add this DSA name to a connector.</small>'),esc(l.product),`<td class="n">${l.amount?rs(num(l.amount)):''}`,pill(l.stage),esc(l.lender),
+      `<td class="n">${num(l.disbAmt)?rs(num(l.disbAmt))+`<small>${fd(l.disbDate)}</small>`:''}`,`<div class="acts">${waBtn(l.mobile,l.cust)}<button class="btn s" data-edit="${l._row}" type="button">Edit</button></div>`]},
+  followups:{filter:['status',['Open','Done']],head:['Next action date','Connector','Type','Next action','Discussion','Status',''],
+    row:f=>[`${fd(f.nextDate)} ${pill(f._.due)}<small>logged ${fd(f.date)}</small>`,`<b>${esc(f._.c?f._.c.name:f.conn)}</b><small>${esc(f.lead)}</small>`,esc(f.type),esc(f.next),esc(f.notes),pill(f.status),
+      `<div class="acts">${waBtn(f._.c&&f._.c.mobile,f._.c&&f._.c.name)}${f.status!=='Done'?`<button class="btn s" data-done="${esc(f.id)}" type="button">Done</button>`:''}<button class="btn s" data-edit="${f._row}" type="button">Edit</button></div>`]},
+  commissions:{filter:['pstatus',PAYOUT],head:['Lead','Connector','Disbursed','Revenue','Partner commission','TDS','Net payable','Payout',''],
+    row:c=>[`<b>${esc(c.lead)}</b><small>${esc(c._.l?c._.l.cust:'lead not found')}</small>`,esc(c._.l&&c._.l._.c?c._.l._.c.name:c._.conn),`<td class="n">${rs(c._.amt)}`,`<td class="n">${rs(c._.rev)}<small>${esc(c.lp||0)}%</small>`,
+      `<td class="n">${rs(c._.part)}<small>${esc(c.pc||0)}%</small>`,`<td class="n">${rs(c._.tds)}<small>${esc(c.tds||0)}%</small>`,`<td class="n"><b>${rs(c._.net)}</b>`,`${pill(c.pstatus)}<small>${fd(c.pdate)}${c.utr?' · '+esc(c.utr):''}</small>`,
+      `<button class="btn s" data-edit="${c._row}" type="button">Edit</button>`]}
+};
+function moduleView(k){
+  const s=SHEETS[k],c=COLS[k],q=(ui.q[k]||'').toLowerCase(),fv=ui.f[k]||'';
+  let rows=[...data[k]].sort((a,b)=>b._row-a._row);
+  if(k==='followups')rows.sort((a,b)=>(a.status==='Done')-(b.status==='Done')||String(a.nextDate).localeCompare(String(b.nextDate)));
+  if(fv)rows=rows.filter(r=>r[c.filter[0]]===fv);
+  if(q)rows=rows.filter(r=>JSON.stringify([r,r._&&r._.c&&r._.c.name,r._&&r._.l&&r._.l.cust]).toLowerCase().includes(q));
+  const td=x=>String(x).startsWith('<td')?x+'</td>':`<td>${x}</td>`;
+  const pick=k==='connectors';
+  if(pick)ui.shown=rows.map(r=>r.id);
+  const allOn=pick&&rows.length&&rows.every(r=>ui.sel.has(r.id));
+  return`<div class="tools"><input id="q" type="search" placeholder="Search ${esc(s.title)}s" value="${esc(ui.q[k]||'')}" aria-label="Search">
+    <select id="fl" aria-label="Filter"><option value="">All</option>${c.filter[1].map(o=>`<option${o===fv?' selected':''}>${esc(o)}</option>`).join('')}</select>
+    <button class="btn p" id="add" type="button">Add ${esc(s.title)}</button></div>
+    <p class="sub">${rows.length} of ${data[k].length} ${esc(s.title)}s</p>
+    ${rows.length?`<div class="scroll"><table class="stack"><thead><tr>${pick?`<th class="ck"><input type="checkbox" id="selall" aria-label="Select all shown connectors"${allOn?' checked':''}></th>`:''}${c.head.map((h,i)=>`<th${['Leads','Disbursed','Commission','Amount','Revenue','Partner commission','TDS','Net payable'].includes(h)?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${pick?`<td class="ck"><input type="checkbox" data-sel="${esc(r.id)}" aria-label="Select ${esc(r.name)}"${ui.sel.has(r.id)?' checked':''}></td>`:''}${c.row(r).map(td).join('')}</tr>`).join('')}</tbody></table></div>`:`<p class="empty">No ${esc(s.title)}s yet. Press “Add ${esc(s.title)}” to create one.</p>`}
+    ${pick&&ui.sel.size?`<div class="selbar"><b>${ui.sel.size} selected</b><button class="btn p" type="button" data-bulk="1">Send message</button><button class="btn" type="button" data-clear="1">Clear</button></div>`:''}`;
+}
+
+function view(){const v=(location.hash||'').slice(1);return SHEETS[v]||v==='dashboard'?v:'dashboard'}
+function render(){
+  const v=view();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  if(!loaded)return;
+  calc();
+  $('#view').innerHTML=v==='dashboard'?dashboard():moduleView(v);
+  const q=$('#q');if(q){q.oninput=()=>{ui.q[v]=q.value;const pos=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}}
+  const fl=$('#fl');if(fl)fl.onchange=()=>{ui.f[v]=fl.value;render()};
+  const add=$('#add');if(add)add.onclick=()=>openForm(v,null);
+}
+
+function input(f,val){
+  const id='f_'+f.k,req=f.req?' required':'';
+  let el;
+  if(f.t==='select')el=`<select id="${id}" name="${f.k}"${req}><option value=""></option>${f.o.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}${val&&!f.o.includes(val)?`<option selected>${esc(val)}</option>`:''}</select>`;
+  else if(f.t==='conn')el=`<select id="${id}" name="${f.k}"${req}><option value=""></option>${data.connectors.map(c=>`<option value="${esc(c.id)}"${c.id===val?' selected':''}>${esc(c.id)} · ${esc(c.name)}</option>`).join('')}</select>`;
+  else if(f.t==='lead')el=`<select id="${id}" name="${f.k}"${req}><option value=""></option>${data.leads.map(l=>`<option value="${esc(l.id)}"${l.id===val?' selected':''}>${esc(l.id)} · ${esc(l.cust)}${l.stage?' ('+esc(l.stage)+')':''}</option>`).join('')}</select>`;
+  else if(f.t==='multi'){const set=String(val||'').split(',').map(x=>x.trim());el=`<div class="checks">${f.o.map(o=>`<label><input type="checkbox" name="${f.k}" value="${esc(o)}"${set.includes(o)?' checked':''}> ${esc(o)}</label>`).join('')}</div>`}
+  else if(f.t==='area')el=`<textarea id="${id}" name="${f.k}" rows="3">${esc(val)}</textarea>`;
+  else{const t={date:'date',number:'number',tel:'tel',email:'email'}[f.t]||'text';el=`<input id="${id}" name="${f.k}" type="${t}"${t==='number'?' step="any" min="0"':''} value="${esc(val)}"${req}${f.t==='id'?` readonly placeholder="${cur&&cur.k==='connectors'?'Made from name + mobile when saved':''}"`:''}>`}
+  return f.t==='multi'?`<div class="wide"><span class="sub">${esc(f.l)}</span>${el}</div>`:`<label class="${f.wide?'wide':''}" for="${id}">${esc(f.l)}${el}${f.hint?`<small class="hint">${esc(f.hint)}</small>`:''}</label>`;
+}
+let cur=null;
+function openForm(k,orig,preset={}){
+  const s=SHEETS[k];
+  if(k!=='connectors'&&!data.connectors.length&&k!=='commissions'){toast('Add a connector first.');return}
+  const vals=orig?{...orig}:{...DEFAULTS[k],...preset};
+  for(const x in vals)if(vals[x]==='@today')vals[x]=today();
+  if(!orig&&s.fields[0].t==='id')vals.id=k==='connectors'?'':nextId(k);
+  cur={k,orig};
+  $('#frm').innerHTML=`<h3>${orig?'Edit':'Add'} ${esc(s.title)}</h3>${orig&&orig.src?`<p class="note">This case is synced from the ${orig.src==='Partner Portal'?'website (Partner Portal)':'Master Sheet'}. Stage, lender, dates and amounts are refreshed from there every 10 minutes, so change them at the source. Your remarks here are kept.</p>`:''}<div class="fields">${s.fields.map(f=>input(f,vals[f.k]??'')).join('')}</div>
+    <p class="sub" id="ferr"></p>
+    <div class="fa">${orig?'<button class="btn d" id="del" type="button">Delete</button>':'<span></span>'}<div><button class="btn" id="cancel" type="button">Cancel</button><button class="btn p" id="ok" type="submit">Save to sheet</button></div></div>`;
+  $('#cancel').onclick=()=>$('#dlg').close();
+  const del=$('#del');
+  if(del)del.onclick=async()=>{
+    if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='Press again to delete';return}
+    await run(async()=>{await remove(k,orig)},'Deleted');
+  };
+  $('#dlg').showModal();
+}
+async function run(fn,msg){
+  if(busy)return;busy=true;
+  document.querySelectorAll('#frm button').forEach(b=>b.disabled=true);
+  try{await fn();$('#dlg').open&&$('#dlg').close();toast(msg);await load()}
+  catch(e){
+    const t=e&&e.code==='stale'?'The sheet changed since you loaded it. Press Refresh and try again.':e&&e.code==='dup'?'That ID already exists in the sheet.':errText(e)+(e&&(e.code==='server_unavailable'||e.code==='upstream_error')?' The change may have been saved: press Refresh to check before trying again.':'');
+    const fe=$('#ferr');if($('#dlg').open&&fe){fe.textContent=t}else showErr(e,false);
+  }finally{busy=false;document.querySelectorAll('#frm button').forEach(b=>b.disabled=false)}
+}
+$('#frm').addEventListener('submit',ev=>{
+  ev.preventDefault();if(!cur)return;
+  const {k,orig}=cur,s=SHEETS[k],fdata=new FormData($('#frm')),obj={};
+  s.fields.forEach(f=>{obj[f.k]=f.t==='multi'?fdata.getAll(f.k).join(', '):(fdata.get(f.k)??'')});
+  if(k==='leads'){if(obj.disbDate&&!obj.stage)obj.stage='Disbursed'}
+  if(k==='connectors'&&!orig)obj.id=connId(obj.name,obj.mobile);
+  run(()=>save(k,obj,orig),orig?'Saved':'Added to sheet');
+});
+$('#view').addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.id==='selall'){(ui.shown||[]).forEach(id=>t.checked?ui.sel.add(id):ui.sel.delete(id));render()}
+  else if(t.dataset&&t.dataset.sel){t.checked?ui.sel.add(t.dataset.sel):ui.sel.delete(t.dataset.sel);render()}
+});
+$('#view').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.clear){ui.sel.clear();render();return}
+  if(b.dataset.bulk){openMsg();return}
+  const v=view();
+  if(b.dataset.edit){const r=data[v].find(x=>x._row===+b.dataset.edit);if(r)openForm(v,r)}
+  else if(b.dataset.fu){openForm('followups',null,{conn:b.dataset.fu})}
+  else if(b.dataset.done){const f=data.followups.find(x=>x.id===b.dataset.done);if(f){b.disabled=true;run(()=>save('followups',{...f,status:'Done'},f),'Marked done')}}
+});
+/* ---------- Bulk messages: WhatsApp, SMS, email ---------- */
+const OUTBOX={tab:'Outbox',head:['Message ID','Created','Connector ID','Name','To','Subject','Message','Image ID','Status','Sent At','Error']};
+const IMGTAB='Mail Images',CHUNK=45000;
+const msg={chan:'wa',text:'Hi {name},\n\n',subject:'',img:null,opened:new Set()};
+const fill=(t,c)=>String(t||'').replace(/\{name\}/gi,(c.name||'').replace(/\s*\(sample\)\s*/i,'').split(' ')[0]||'').replace(/\{fullname\}/gi,c.name||'').replace(/\{firm\}/gi,c.firm||'').replace(/\{id\}/gi,c.id||'');
+const mob10=m=>{const d=String(m||'').replace(/\D/g,'').slice(-10);return d.length===10?d:''};
+const okMail=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e||'').trim());
+function selected(){return data.connectors.filter(c=>ui.sel.has(c.id))}
+function openMsg(){msg.opened=new Set();drawMsg();$('#msgdlg').showModal()}
+function drawMsg(){
+  const list=selected(),ch=msg.chan;
+  const has=c=>ch==='mail'?okMail(c.email):!!mob10(c.mobile);
+  const ready=list.filter(has),missing=list.length-ready.length;
+  const smsHref=`sms:${ready.map(c=>'+91'+mob10(c.mobile)).join(',')}?body=${encodeURIComponent(fill(msg.text,{name:''}).replace(/^Hi\s*,/,'Hi,'))}`;
+  $('#msgfrm').innerHTML=`<h3>Message ${list.length} connector${list.length===1?'':'s'}</h3>
+  <div class="chan" role="radiogroup" aria-label="Send by">
+    ${[['wa','WhatsApp'],['sms','Text (SMS)'],['mail','Email']].map(([v,l])=>`<label><input type="radio" name="chan" value="${v}"${ch===v?' checked':''}> ${l}</label>`).join('')}</div>
+  <div class="fields">
+    ${ch==='mail'?`<label class="wide">Subject<input id="m_subj" value="${esc(msg.subject)}" required></label>`:''}
+    <label class="wide">Message<textarea id="m_text" rows="5">${esc(msg.text)}</textarea><small class="hint">{name} becomes each connector's first name. You can also use {firm} and {id}.</small></label>
+    ${ch!=='sms'?`<label class="wide">Image (PNG, optional)<input id="m_img" type="file" accept="image/png">${msg.img?`<img class="imgprev" src="${msg.img.url}" alt="Selected image"><small class="hint">${esc(msg.img.name)} · <a href="#" id="m_noimg">remove</a></small>`:''}</label>`:''}
+  </div>
+  ${ch==='wa'?`<p class="note">WhatsApp can't send to many people in one go from a link. Press <b>Open next chat</b>: it opens each connector's chat with your message typed in${msg.img?', and copies the image so you can paste it (Ctrl+V) before pressing Send':''}. Then come back and press it again for the next one.</p>`
+   :ch==='sms'?`<p class="note">This opens your phone's messages app with all ${ready.length} numbers and your message filled in. It works on a phone; on a computer, use WhatsApp or Email.</p>`
+   :`<p class="note">Emails go from your Credislay Google account, one per connector, usually within a minute.${msg.img?' The image is shown in the email and attached.':''} Google allows about 1,500 a day on a work account.</p>`}
+  ${missing?`<p class="sub">${missing} selected connector${missing===1?' has':'s have'} no ${ch==='mail'?'email address':'mobile number'} and will be skipped.</p>`:''}
+  ${ch==='wa'?`<ul class="rlist">${ready.map((c,i)=>`<li class="${msg.opened.has(c.id)?'sent':''}"><div><b>${esc(c.name)}</b><small>${esc(c.id)} · ${esc(mob10(c.mobile))}${msg.opened.has(c.id)?' · opened':''}</small></div><button class="btn s" type="button" data-open="${esc(c.id)}">${msg.opened.has(c.id)?'Open again':'Open chat'}</button></li>`).join('')}</ul>`:''}
+  <p class="sub" id="m_err"></p>
+  <div class="fa"><span></span><div><button class="btn" type="button" id="m_close">Close</button>
+    ${ch==='wa'?`<button class="btn p" type="button" id="m_next"${ready.every(c=>msg.opened.has(c.id))?' disabled':''}>Open next chat (${ready.filter(c=>!msg.opened.has(c.id)).length} left)</button>`
+     :ch==='sms'?`<a class="btn p" href="${esc(smsHref)}" id="m_sms">Open messages app</a>`
+     :`<button class="btn p" type="submit" id="m_send"${ready.length?'':' disabled'}>Send ${ready.length} email${ready.length===1?'':'s'}</button>`}</div></div>`;
+  const keep=()=>{const t=$('#m_text');if(t)msg.text=t.value;const sj=$('#m_subj');if(sj)msg.subject=sj.value};
+  $('#msgfrm').querySelectorAll('input[name=chan]').forEach(x=>x.onchange=()=>{keep();msg.chan=x.value;drawMsg()});
+  $('#m_text').oninput=()=>{keep();const a=$('#m_sms');if(a)a.href=`sms:${ready.map(c=>'+91'+mob10(c.mobile)).join(',')}?body=${encodeURIComponent(msg.text.replace(/\{[a-z]+\}/gi,'').replace(/^Hi\s*,/,'Hi,'))}`};
+  const sj=$('#m_subj');if(sj)sj.oninput=keep;
+  const f=$('#m_img');if(f)f.onchange=()=>{keep();loadImg(f.files[0])};
+  const no=$('#m_noimg');if(no)no.onclick=e=>{e.preventDefault();keep();msg.img=null;drawMsg()};
+  $('#m_close').onclick=()=>$('#msgdlg').close();
+  const openChat=async c=>{keep();if(msg.img)await copyImg();window.open(waUrlText(c.mobile,fill(msg.text,c)),'_blank','noopener');msg.opened.add(c.id);drawMsg()};
+  const nx=$('#m_next');if(nx)nx.onclick=()=>{const c=ready.find(c=>!msg.opened.has(c.id));if(c)openChat(c)};
+  $('#msgfrm').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const c=ready.find(x=>x.id===b.dataset.open);if(c)openChat(c)});
+}
+const waUrlText=(mob,text)=>`https://wa.me/91${mob10(mob)}?text=${encodeURIComponent(text)}`;
+function loadImg(file){
+  if(!file)return;
+  if(file.type!=='image/png'){$('#m_err').textContent='Please choose a PNG image.';return}
+  const rd=new FileReader();
+  rd.onload=async()=>{let url=rd.result;
+    // Keep big flyers small enough to send: scale down until the PNG is under about 1 MB.
+    for(let w=1600;url.length>1400000&&w>=600;w-=300)url=await shrink(url,w);
+    msg.img={name:file.name,url,b64:url.split(',')[1]};drawMsg()};
+  rd.readAsDataURL(file);
+}
+function shrink(url,w){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,w/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.src=url})}
+async function copyImg(){
+  try{const b=await (await fetch(msg.img.url)).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Image copied: paste it in the chat with Ctrl+V')}
+  catch(e){toast('Could not copy the image here. Save it and attach it in WhatsApp instead.')}
+}
+async function nextRow(tab){const col=await getVals(`${tab}!A1:A`);return Math.max(col.length,1)+1}
+$('#msgfrm').addEventListener('submit',async ev=>{
+  ev.preventDefault();if(msg.chan!=='mail')return;
+  msg.text=$('#m_text').value;msg.subject=$('#m_subj').value.trim();
+  const err=$('#m_err');if(!msg.subject){err.textContent='Add a subject.';return}
+  const list=selected().filter(c=>okMail(c.email));if(!list.length)return;
+  const btn=$('#m_send');btn.disabled=true;btn.textContent='Queuing…';
+  try{
+    const stamp=new Date(),ts=`${stamp.getFullYear()}-${p2(stamp.getMonth()+1)}-${p2(stamp.getDate())} ${p2(stamp.getHours())}:${p2(stamp.getMinutes())}`;
+    const batch='M'+stamp.getTime().toString(36).toUpperCase();
+    let imgId='';
+    if(msg.img){
+      imgId='IMG-'+batch;const parts=[];for(let i=0;i<msg.img.b64.length;i+=CHUNK)parts.push(msg.img.b64.slice(i,i+CHUNK));
+      const r=await nextRow(IMGTAB);
+      await call('update_values',{spreadsheetId:SID,range:`${IMGTAB}!A${r}`,values:[[imgId,msg.img.name,'image/png',parts.length,...parts]]},false);
+    }
+    const r=await nextRow(OUTBOX.tab);
+    const rows=list.map((c,i)=>[batch+'-'+(i+1),ts,c.id,c.name,c.email.trim(),fill(msg.subject,c),fill(msg.text,c),imgId,'Queued','','']);
+    await call('update_values',{spreadsheetId:SID,range:`${OUTBOX.tab}!A${r}:K${r+rows.length-1}`,values:rows},false);
+    $('#msgdlg').close();toast(`${rows.length} email${rows.length===1?'':'s'} queued. They go out within a minute; status is in the Outbox tab.`);
+  }catch(e){err.textContent='Could not queue the emails: '+((e&&e.message)||'error')+'. Nothing was sent.';btn.disabled=false;btn.textContent='Try again'}
+});
+$('#refresh').onclick=()=>load();
+addEventListener('hashchange',render);
+render();
+/* ---------- Opened from Operations (same login) ---------- */
+const SS=sessionStorage;
+/* Same Apps Script web app as the Operations page (operations/index.html, API_URL). */
+const API='https://script.google.com/macros/s/AKfycbxtxe4hMBkABytZQrE88uQ4CahBlxUveYDfJXNo3Ct02gXYT7tRyFsRorw-1nvN4FzE/exec';
+const token=SS.getItem('cco_token')||'';
+let me={};try{me=JSON.parse(SS.getItem('cs_crm_user')||'{}')}catch(e){}
+function shim(){return{callTool:async(srv,tool,input)=>{
+  let r;
+  try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'crm',token,tool,input})});r=await res.json()}
+  catch(e){throw{retryable:tool==='get_values',message:'Could not reach the Operations server. Check your internet and press Refresh.'}}
+  if(r&&r.expired){try{SS.removeItem('cco_token')}catch(e){}signedOut('Your Operations session has ended. Sign in to Operations again, then open the Connector CRM.');throw{code:'auth',message:r.error}}
+  if(!r||!r.ok)throw{code:r&&r.code,message:(r&&r.error)||'Something went wrong.'};
+  return{payload:r}}}}
+function signedOut(msg){loaded=false;$('#app').hidden=true;$('#nav').hidden=true;$('.sync').hidden=true;$('#login').hidden=false;$('#lerr').textContent=msg||''}
+function signedIn(){$('#login').hidden=true;$('#app').hidden=false;$('#nav').hidden=false;$('.sync').hidden=false;$('#who').textContent=(me.name||'')+(me.role?' · '+me.role:'');document.body.classList.toggle('viewer',me.role==='Viewer');mcp=shim();load()}
+if(token&&API)signedIn();else signedOut('');
+}
+</script>
+</body>
+</html>
